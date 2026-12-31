@@ -4,7 +4,7 @@ Read this first in a new session. Update it after every task.
 
 ## Now
 
-- Next step: Task 2 in `TASKS.md`.
+- Next step: Task 3 in `TASKS.md`.
 
 ## Done
 
@@ -13,6 +13,7 @@ Read this first in a new session. Update it after every task.
 - Planning: `SPEC.md` (what and why), `PLAN.md` (how), `TASKS.md` (steps).
 - Automatic checks: Vitest, Prettier and 3 Claude Code hooks in `.claude/`.
 - Task 1: validation and total in `lib/expenses.ts`, with tests.
+- Task 2: form, list and total in `components/`. Expenses are not saved yet.
 
 ## Decisions
 

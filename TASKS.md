@@ -13,7 +13,7 @@ Tick a task only when every "Done when" point is proven.
 - [x] **Task 1: Money logic**. Write validation and total in `lib/expenses.ts`.
   - Done when: tests pass for good values, empty title, long title, zero, minus, decimal, too big, unknown category, and the total.
   - Don't touch: `app/`
-- [ ] **Task 2: Add and see expenses**. Build the form, the list and the total.
+- [x] **Task 2: Add and see expenses**. Build the form, the list and the total.
   - Done when: a new expense shows on top, the total changes, a wrong value shows a message, and it all works with only a keyboard.
   - Don't touch: `next.config.ts`
 - [ ] **Task 3: Remember expenses**. Save and load with `lib/storage.ts`.

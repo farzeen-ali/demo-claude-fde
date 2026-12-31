@@ -8,6 +8,7 @@ How we build what is in `SPEC.md`.
 | -------------------------------- | ----------------------------------------------- |
 | `lib/expenses.ts`                | Types, validation and total. No React.          |
 | `lib/expenses.test.ts`           | Tests for the money logic                       |
+| `lib/format.ts`                  | Rupees and dates as text                        |
 | `lib/storage.ts`                 | Save and load from the browser, safely          |
 | `lib/storage.test.ts`            | Tests for broken or changed data                |
 | `components/expense-form.tsx`    | The form and its error messages                 |
