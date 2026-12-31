@@ -4,7 +4,7 @@ Read this first in a new session. Update it after every task.
 
 ## Now
 
-- Next step: Task 1 in `TASKS.md`.
+- Next step: Task 2 in `TASKS.md`.
 
 ## Done
 
@@ -12,6 +12,7 @@ Read this first in a new session. Update it after every task.
 - Rules for AI agents: `AGENTS.md` and `CLAUDE.md`.
 - Planning: `SPEC.md` (what and why), `PLAN.md` (how), `TASKS.md` (steps).
 - Automatic checks: Vitest, Prettier and 3 Claude Code hooks in `.claude/`.
+- Task 1: validation and total in `lib/expenses.ts`, with tests.
 
 ## Decisions
 

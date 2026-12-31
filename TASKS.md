@@ -10,7 +10,7 @@ Tick a task only when every "Done when" point is proven.
 
 ## Build
 
-- [ ] **Task 1: Money logic**. Write validation and total in `lib/expenses.ts`.
+- [x] **Task 1: Money logic**. Write validation and total in `lib/expenses.ts`.
   - Done when: tests pass for good values, empty title, long title, zero, minus, decimal, too big, unknown category, and the total.
   - Don't touch: `app/`
 - [ ] **Task 2: Add and see expenses**. Build the form, the list and the total.
