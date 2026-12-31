@@ -9,11 +9,13 @@ No login, no database, no paid APIs.
 ## Commands
 
 - Start the app: `npm run dev`
+- Run the tests: `npm test`
 - Find code problems: `npm run lint`
 - Find type errors: `npm run typecheck`
+- Format the code: `npm run format`
 - Production build: `npm run build`
 
-Before you say a task is done, run lint and typecheck and show the output.
+Before you say a task is done, run test, lint and typecheck and show the output.
 
 ## Folders
 

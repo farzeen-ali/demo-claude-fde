@@ -4,13 +4,14 @@ Read this first in a new session. Update it after every task.
 
 ## Now
 
-- Next step: "Automatic checks" in `TASKS.md`.
+- Next step: Task 1 in `TASKS.md`.
 
 ## Done
 
 - Clean Next.js base with security headers.
 - Rules for AI agents: `AGENTS.md` and `CLAUDE.md`.
 - Planning: `SPEC.md` (what and why), `PLAN.md` (how), `TASKS.md` (steps).
+- Automatic checks: Vitest, Prettier and 3 Claude Code hooks in `.claude/`.
 
 ## Decisions
 
@@ -20,4 +21,4 @@ Read this first in a new session. Update it after every task.
 
 ## Known problems
 
-- None.
+- Hooks are a safety net, not a wall. A clever command can still get around them, so read every command before you allow it.

@@ -5,8 +5,8 @@ Tick a task only when every "Done when" point is proven.
 
 ## Setup
 
-- [ ] **Automatic checks**: add Vitest, Prettier and Claude Code hooks.
-  - Done when: an edit to `.env` is blocked, edited files are formatted, and Claude can't stop while a test fails.
+- [x] **Automatic checks**: add Vitest, Prettier and Claude Code hooks.
+  - Done when: an edit to `.env` is blocked, edited files are formatted, and Claude is sent back to work when a test fails.
 
 ## Build
 

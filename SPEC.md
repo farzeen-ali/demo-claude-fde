@@ -20,12 +20,12 @@ Add an expense in a few seconds and always see the total.
 
 ## Rules for the data
 
-| Field    | Rule                                              |
-| -------- | ------------------------------------------------- |
-| Title    | 1 to 60 characters, extra spaces removed          |
-| Amount   | Whole rupees, from 1 to 10,000,000                |
-| Category | Food, Travel, Bills, Shopping or Other            |
-| Date     | Added by the app, the day the expense is saved    |
+| Field    | Rule                                           |
+| -------- | ---------------------------------------------- |
+| Title    | 1 to 60 characters, extra spaces removed       |
+| Amount   | Whole rupees, from 1 to 10,000,000             |
+| Category | Food, Travel, Bills, Shopping or Other         |
+| Date     | Added by the app, the day the expense is saved |
 
 A wrong value is never saved. The user sees a clear message next to the field.
 

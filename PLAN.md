@@ -21,18 +21,18 @@ Form -> validate -> add to the list -> save in the browser -> show list and tota
 
 ## Decisions
 
-| Decision                       | Why                                                 |
-| ------------------------------ | --------------------------------------------------- |
-| Amounts are whole numbers      | Decimals can give wrong totals, like 0.1 + 0.2      |
-| `localStorage`, no database    | Free and simple, and the data stays with the user   |
-| Our own validation, no package | Four fields only. Fewer packages, less risk         |
-| Vitest for tests               | Fast, and works well with TypeScript                |
-| Logic apart from the screen    | Easy to test without a browser                      |
+| Decision                       | Why                                               |
+| ------------------------------ | ------------------------------------------------- |
+| Amounts are whole numbers      | Decimals can give wrong totals, like 0.1 + 0.2    |
+| `localStorage`, no database    | Free and simple, and the data stays with the user |
+| Our own validation, no package | Four fields only. Fewer packages, less risk       |
+| Vitest for tests               | Fast, and works well with TypeScript              |
+| Logic apart from the screen    | Easy to test without a browser                    |
 
 ## Risks
 
-| Risk                             | What we do                                       |
-| -------------------------------- | ------------------------------------------------ |
-| Saved data is broken or changed  | Validate every item on load and skip the bad ones |
-| Storage is full or blocked       | Show a message, don't crash                      |
-| Someone types HTML in the title  | React shows it as text. Never use raw HTML       |
+| Risk                            | What we do                                        |
+| ------------------------------- | ------------------------------------------------- |
+| Saved data is broken or changed | Validate every item on load and skip the bad ones |
+| Storage is full or blocked      | Show a message, don't crash                       |
+| Someone types HTML in the title | React shows it as text. Never use raw HTML        |
