@@ -10,6 +10,10 @@ export const CATEGORIES = [
 ] as const;
 export type Category = (typeof CATEGORIES)[number];
 
+/** The choices in the filter above the list. */
+export const FILTERS = ["All", ...CATEGORIES] as const;
+export type CategoryFilter = (typeof FILTERS)[number];
+
 export const MAX_TITLE_LENGTH = 60;
 export const MAX_AMOUNT = 10_000_000;
 
@@ -75,6 +79,16 @@ export function validateExpense(input: {
 /** Adds up the amounts, in whole rupees. */
 export function getTotal(expenses: readonly Pick<Expense, "amount">[]): number {
   return expenses.reduce((total, expense) => total + expense.amount, 0);
+}
+
+/** Returns a new list with the matching expenses. The given list never changes. */
+export function filterByCategory(
+  expenses: readonly Expense[],
+  filter: CategoryFilter,
+): Expense[] {
+  return expenses.filter(
+    (expense) => filter === "All" || expense.category === filter,
+  );
 }
 
 function cleanTitle(value: unknown): string {

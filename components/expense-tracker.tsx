@@ -1,18 +1,34 @@
 "use client";
 
+import { useState } from "react";
 import { ExpenseForm } from "@/components/expense-form";
 import { ExpenseList } from "@/components/expense-list";
 import { useExpenses } from "@/components/use-expenses";
-import { getTotal } from "@/lib/expenses";
+import {
+  FILTERS,
+  filterByCategory,
+  getTotal,
+  type CategoryFilter,
+  type ExpenseInput,
+} from "@/lib/expenses";
 import { formatRupees } from "@/lib/format";
 
-/** Joins the form, the total and the list. */
+/** Joins the form, the filter, the total and the list. */
 export function ExpenseTracker() {
   const { data, addExpense } = useExpenses();
+  const [filter, setFilter] = useState<CategoryFilter>("All");
+  // Only what is on the screen. The saved expenses stay as they are.
+  const visible = data && filterByCategory(data.expenses, filter);
+
+  function handleAdd(expense: ExpenseInput) {
+    addExpense(expense);
+    // Show everything if the filter would hide the new expense.
+    if (filter !== expense.category) setFilter("All");
+  }
 
   return (
     <>
-      <ExpenseForm onAdd={addExpense} />
+      <ExpenseForm onAdd={handleAdd} />
 
       <section aria-labelledby="expenses-heading">
         <div className="mb-4 flex items-baseline justify-between gap-4">
@@ -21,8 +37,29 @@ export function ExpenseTracker() {
           </h2>
           {/* role="status" makes a screen reader say the new total. */}
           <p role="status" className="text-xl font-bold tabular-nums">
-            {data && `Total: ${formatRupees(getTotal(data.expenses))}`}
+            {visible && `Total: ${formatRupees(getTotal(visible))}`}
           </p>
+        </div>
+
+        <div className="mb-4 flex items-center gap-3">
+          <label htmlFor="filter" className="text-sm font-medium">
+            Show
+          </label>
+          <select
+            id="filter"
+            value={filter}
+            onChange={(event) => {
+              const choice = FILTERS.find(
+                (name) => name === event.target.value,
+              );
+              if (choice) setFilter(choice);
+            }}
+            className="h-11 rounded-lg border border-zinc-400 bg-transparent px-3 text-base dark:border-zinc-600 dark:[&>option]:bg-zinc-900"
+          >
+            {FILTERS.map((name) => (
+              <option key={name}>{name}</option>
+            ))}
+          </select>
         </div>
 
         {data?.problem && (
@@ -34,8 +71,8 @@ export function ExpenseTracker() {
           </p>
         )}
 
-        {data ? (
-          <ExpenseList expenses={data.expenses} />
+        {visible ? (
+          <ExpenseList expenses={visible} filter={filter} />
         ) : (
           <p className="text-zinc-600 dark:text-zinc-400">
             Loading your expenses…

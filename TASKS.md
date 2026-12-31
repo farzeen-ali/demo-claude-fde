@@ -19,7 +19,7 @@ Tick a task only when every "Done when" point is proven.
 - [x] **Task 3: Remember expenses**. Save and load with `lib/storage.ts`.
   - Done when: expenses are there after a refresh, and tests show that broken data doesn't crash the app.
   - Don't touch: the rules in `lib/expenses.ts`
-- [ ] **Task 4: Filter by category**. Add a filter above the list.
+- [x] **Task 4: Filter by category**. Add a filter above the list.
   - Done when: the list and the total follow the filter, "All" shows everything, a new test for the filter passes, and saved data doesn't change.
   - Don't touch: `lib/storage.ts`
 

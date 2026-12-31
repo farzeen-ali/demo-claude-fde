@@ -1,13 +1,23 @@
-import type { Expense } from "@/lib/expenses";
+import type { CategoryFilter, Expense } from "@/lib/expenses";
 import { formatDate, formatRupees } from "@/lib/format";
 
-export function ExpenseList({ expenses }: { expenses: readonly Expense[] }) {
+export function ExpenseList({
+  expenses,
+  filter,
+}: {
+  expenses: readonly Expense[];
+  filter: CategoryFilter;
+}) {
   if (expenses.length === 0) {
     return (
       <div className="rounded-xl border border-dashed border-zinc-300 p-8 text-center dark:border-zinc-700">
-        <p className="text-lg font-semibold">No expenses yet</p>
+        <p className="text-lg font-semibold">
+          {filter === "All" ? "No expenses yet" : `No ${filter} expenses`}
+        </p>
         <p className="mt-1 text-zinc-600 dark:text-zinc-400">
-          Add your first one with the form above.
+          {filter === "All"
+            ? "Add your first one with the form above."
+            : "Choose All to see every expense."}
         </p>
       </div>
     );

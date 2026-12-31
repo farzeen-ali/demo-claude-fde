@@ -3,8 +3,10 @@ import {
   CATEGORIES,
   MAX_AMOUNT,
   MAX_TITLE_LENGTH,
+  filterByCategory,
   getTotal,
   validateExpense,
+  type Expense,
 } from "@/lib/expenses";
 
 const good = { title: "Chai", amount: "80", category: "Food" };
@@ -102,5 +104,38 @@ describe("getTotal", () => {
     expect(getTotal([{ amount: 80 }, { amount: 250 }, { amount: 1200 }])).toBe(
       1530,
     );
+  });
+});
+
+describe("filterByCategory", () => {
+  const date = "2026-12-31";
+  const expenses: readonly Expense[] = [
+    { id: "3", title: "Samosa", amount: 50, category: "Food", date },
+    { id: "2", title: "Bus", amount: 100, category: "Travel", date },
+    { id: "1", title: "Chai", amount: 80, category: "Food", date },
+  ];
+
+  test("shows everything for All", () => {
+    expect(filterByCategory(expenses, "All")).toEqual(expenses);
+  });
+
+  test("keeps only the chosen category, in the same order", () => {
+    const ids = filterByCategory(expenses, "Food").map(({ id }) => id);
+    expect(ids).toEqual(["3", "1"]);
+  });
+
+  test("is empty when the category has no expenses", () => {
+    expect(filterByCategory(expenses, "Bills")).toEqual([]);
+  });
+
+  test("gives a total that follows the filter", () => {
+    expect(getTotal(filterByCategory(expenses, "Food"))).toBe(130);
+    expect(getTotal(filterByCategory(expenses, "All"))).toBe(230);
+  });
+
+  test("doesn't change the original list", () => {
+    const before = structuredClone(expenses);
+    filterByCategory(expenses, "Food");
+    expect(expenses).toEqual(before);
   });
 });
