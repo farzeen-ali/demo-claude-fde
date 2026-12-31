@@ -1,24 +1,14 @@
 "use client";
 
-import { useState } from "react";
 import { ExpenseForm } from "@/components/expense-form";
 import { ExpenseList } from "@/components/expense-list";
-import { getTotal, type Expense, type ExpenseInput } from "@/lib/expenses";
-import { formatRupees, toDateString } from "@/lib/format";
+import { useExpenses } from "@/components/use-expenses";
+import { getTotal } from "@/lib/expenses";
+import { formatRupees } from "@/lib/format";
 
-/** Holds the expenses and joins the form, the total and the list. */
+/** Joins the form, the total and the list. */
 export function ExpenseTracker() {
-  const [expenses, setExpenses] = useState<readonly Expense[]>([]);
-
-  function addExpense(input: ExpenseInput) {
-    const expense: Expense = {
-      ...input,
-      id: crypto.randomUUID(),
-      date: toDateString(new Date()),
-    };
-    // Newest first
-    setExpenses((current) => [expense, ...current]);
-  }
+  const { data, addExpense } = useExpenses();
 
   return (
     <>
@@ -31,10 +21,26 @@ export function ExpenseTracker() {
           </h2>
           {/* role="status" makes a screen reader say the new total. */}
           <p role="status" className="text-xl font-bold tabular-nums">
-            Total: {formatRupees(getTotal(expenses))}
+            {data && `Total: ${formatRupees(getTotal(data.expenses))}`}
           </p>
         </div>
-        <ExpenseList expenses={expenses} />
+
+        {data?.problem && (
+          <p
+            role="alert"
+            className="mb-4 rounded-lg border border-amber-600 px-4 py-3 text-amber-800 dark:text-amber-300"
+          >
+            {data.problem}
+          </p>
+        )}
+
+        {data ? (
+          <ExpenseList expenses={data.expenses} />
+        ) : (
+          <p className="text-zinc-600 dark:text-zinc-400">
+            Loading your expenses…
+          </p>
+        )}
       </section>
     </>
   );

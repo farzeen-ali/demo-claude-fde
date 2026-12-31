@@ -16,7 +16,7 @@ Tick a task only when every "Done when" point is proven.
 - [x] **Task 2: Add and see expenses**. Build the form, the list and the total.
   - Done when: a new expense shows on top, the total changes, a wrong value shows a message, and it all works with only a keyboard.
   - Don't touch: `next.config.ts`
-- [ ] **Task 3: Remember expenses**. Save and load with `lib/storage.ts`.
+- [x] **Task 3: Remember expenses**. Save and load with `lib/storage.ts`.
   - Done when: expenses are there after a refresh, and tests show that broken data doesn't crash the app.
   - Don't touch: the rules in `lib/expenses.ts`
 - [ ] **Task 4: Filter by category**. Add a filter above the list.
