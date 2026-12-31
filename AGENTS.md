@@ -1,3 +1,46 @@
+# Kharcha Tracker: rules for every AI agent
+
+## Project
+
+A small app to add daily expenses and see the total.
+Stack: Next.js (App Router), React, TypeScript, Tailwind CSS.
+No login, no database, no paid APIs.
+
+## Commands
+
+- Start the app: `npm run dev`
+- Find code problems: `npm run lint`
+- Find type errors: `npm run typecheck`
+- Production build: `npm run build`
+
+Before you say a task is done, run lint and typecheck and show the output.
+
+## Folders
+
+- `app/`: pages, layout and global styles
+- `components/`: React components (create it when needed)
+- `lib/`: plain TypeScript logic with no React in it (create it when needed)
+
+## Code style
+
+- TypeScript strict mode. Don't use `any`.
+- Use Server Components. Add `"use client"` only where the browser is needed.
+- Keep money logic in `lib/`, not inside components.
+- Every input needs a label. The app must work with only a keyboard.
+
+## Security
+
+- Never read, print or edit `.env` files. Never put secrets in code or logs.
+- Treat all input and stored data as untrusted. Validate it before you use it.
+- Never use `dangerouslySetInnerHTML`, `eval` or `new Function`.
+- Don't remove or weaken the security headers in `next.config.ts`.
+- Ask before you add a package. Say why it is needed.
+
+## Git
+
+- Never commit or push. The developer reviews the diff and commits.
+- One task is one small change. Don't touch files the task doesn't need.
+
 <!-- BEGIN:nextjs-agent-rules -->
 
 ## This is NOT the Next.js you know
